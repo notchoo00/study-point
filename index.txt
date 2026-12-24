@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の勉強とポイント</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="今日の勉強">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd52e;--row:#fff;--ink:#231a12;--sub:#5d4c38;--line:#d9c9a8;--low:#fff;--slot:#f6efdf;
+--kan:#d2351a;--kok:#1f5bd0;--san:#007a6a;--nao:#bd2079;--kei:#6a5640;--tkan:#c22f16;--tkok:#1f5bd0;--tsan:#00705f;--tnao:#b01b70;--tkei:#5d4c38}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b2309;--row:#3d3318;--ink:#fff4d0;--sub:#dccb9c;--line:#6f6035;--low:#1f1906;--slot:#4b4020;
+--tkan:#ff9c86;--tkok:#9dbdff;--tsan:#6fdcc9;--tnao:#ff9ccf;--tkei:#dccb9c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b2309;--row:#3d3318;--ink:#fff4d0;--sub:#dccb9c;--line:#6f6035;--low:#1f1906;--slot:#4b4020;
+--tkan:#ff9c86;--tkok:#9dbdff;--tsan:#6fdcc9;--tnao:#ff9ccf;--tkei:#dccb9c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,.n,.mark,.big{font-family:"Mochiy Pop One","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-weight:400;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:4px solid var(--kok);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+header{padding:22px 0 14px}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-gap:8px 12px;align-items:center}
+h1{grid-column:1/-1;font-size:32px;line-height:1.2}
+#date{font-weight:700;font-size:19px}
+#pill{display:block;background:var(--ink);color:var(--bg);border-radius:26px;padding:9px 18px;min-height:44px;text-decoration:none;white-space:nowrap;font-weight:700}
+#pill b{font:400 24px/1 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif;margin-right:3px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-gap:26px;padding-bottom:36px}
+nav{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-gap:8px;margin-top:14px}
+nav button{background:var(--row);border-radius:24px;min-height:46px;padding:6px 18px;font-weight:700}
+nav button:disabled{opacity:.45;cursor:default}
+#hint{margin:0 0 12px;color:var(--ink)}
+#msg{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;margin:0 0 12px;font-weight:700}
+#msg button{display:block;background:var(--bg);color:var(--ink);border-radius:22px;min-height:44px;padding:6px 18px;margin-top:8px}
+
+ol{list-style:none;margin:0;padding:0;display:grid;grid-gap:10px}
+.set{background:var(--row);border-radius:22px;padding:14px 14px 14px 20px;display:grid;grid-template-columns:minmax(0,1fr) 92px;grid-gap:12px;align-items:center;min-height:120px}
+.set small{display:block;font-size:14px;color:var(--sub);line-height:1.5}
+.set h3{font-size:23px;line-height:1.3}
+.set .what{font-weight:700;line-height:1.45;margin:2px 0}
+.x2{color:var(--tnao);font-weight:700}
+.kan{--c:var(--kan);--t:var(--tkan)}.kok{--c:var(--kok);--t:var(--tkok)}.san{--c:var(--san);--t:var(--tsan)}.nao{--c:var(--nao);--t:var(--tnao)}.kei{--c:var(--kei);--t:var(--tkei)}
+.set h3{color:var(--t)}
+.mark{width:92px;height:92px;border-radius:50%;padding:0;line-height:1.2;font-size:22px}
+.mark.todo{border:4px dashed var(--c);color:var(--t);background:var(--slot)}
+.mark.todo i{display:block;font:700 14px/1.3 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.mark.todo:active{transform:scale(.93)}
+.mark:disabled{cursor:default;border-color:var(--line);color:var(--sub);font-size:17px}
+.mark svg{display:block;width:92px;height:92px;overflow:visible}
+.pop svg{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{0%{transform:scale(2.4) rotate(-22deg);opacity:0}45%{transform:scale(.88) rotate(4deg);opacity:1}100%{transform:none}}
+.undo{display:block;min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:4px;color:var(--sub);font-size:15px}
+.note{background:var(--row);border-radius:22px;padding:26px 22px;font-size:18px}
+.note h3{font-size:26px;margin-bottom:8px}
+.prev{margin:22px 0 10px;font-size:22px}
+
+#card{background:var(--row);border-radius:26px;overflow:hidden;align-self:start}
+#card .top{background:var(--kan);color:#fff;padding:16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#card h2{font-size:22px;line-height:1.3}
+#card .n{font-size:46px;line-height:1}
+#card .body{padding:18px 18px 20px}
+#slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:8px}
+#slots div{position:relative;padding-top:100%;border-radius:50%;background:var(--slot)}
+#slots div.on{background:none}
+#slots div>*{position:absolute;top:0;left:0;width:100%;height:100%}
+#slots .n{display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;color:var(--sub)}
+#slots .last{background:var(--bg)}
+:root #slots .last svg{top:14%;left:14%;width:72%;height:72%}
+#full{background:var(--bg);border-radius:18px;padding:14px;margin-bottom:16px;font-weight:700;font-size:15px}#full b{font:400 22px/1.3 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif}#full div{margin:8px -4px 4px}
+.mini{display:inline-block;width:88px;margin:4px;padding:5px 4px;border-radius:10px;background:var(--row);border:3px solid var(--kan);font-size:0;line-height:0;vertical-align:top}.mini svg{width:20%;height:auto;padding:1px}
+#step{display:flex;align-items:center;justify-content:center;margin:14px 0}#step button{width:60px;height:60px;border-radius:50%;background:var(--slot);font-size:30px;line-height:1}#step button:disabled{opacity:.35}#step b{min-width:110px;text-align:center;font-size:30px;font-weight:400}
+#left{margin-top:16px;font-weight:700;font-size:19px;line-height:1.45}
+#over{color:var(--sub)}
+.go{display:block;width:100%;background:var(--kan);color:#fff;border-radius:30px;min-height:60px;padding:10px 18px;margin-top:14px;font:400 19px/1.35 "Mochiy Pop One","Hiragino Maru Gothic ProN",sans-serif}
+.go.plain{background:var(--slot);color:var(--ink)}
+#log{margin-top:16px;border-top:2px solid var(--line);padding-top:12px}
+#log ul{margin:4px 0 0;padding:0;list-style:none}
+
+#cal{background:var(--low);padding:34px 0 40px}
+#cal h2{font-size:26px}
+#cal p{margin:4px 0 16px;color:var(--sub)}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-gap:5px;text-align:center}
+#grid span{font-weight:700;font-size:14px;color:var(--sub)}
+#grid button{background:var(--slot);border-radius:12px;min-height:62px;padding:6px 0;line-height:1.2;font-weight:700;font-size:16px}
+#grid button.now{background:var(--bg);box-shadow:inset 0 0 0 3px var(--ink)}
+#grid button.sel{background:var(--ink);color:var(--low)}
+#grid em{display:block;font-style:normal;font-size:13px;letter-spacing:-.04em;margin-top:5px}
+.dots{display:block;height:9px;margin-top:8px;font-size:0;line-height:0}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 1px;background:var(--line)}
+.dots i.on{background:var(--t)}
+footer{background:var(--low);color:var(--sub);font-size:15px;padding:0 0 40px}
+footer h2{font-size:18px;color:var(--ink);margin-bottom:4px}
+
+.veil{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,26,18,.62)}
+#yay{background:var(--c);color:#fff;text-align:center;overflow:hidden;cursor:pointer;animation:fade .15s both}
+#yay .big{font-size:38px;line-height:1.25;margin-top:18px}
+#yay p{font-size:21px;font-weight:700;margin-top:8px}
+#yay svg{width:190px;height:190px;overflow:visible}
+#yay .pop{display:inline-block;background:#fff;border-radius:50%;padding:28px}
+#yay s{position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:4px;background:#ffd52e;animation:fly 1.1s cubic-bezier(.1,.7,.4,1) both}
+#yay s:nth-of-type(3n){background:#fff;border-radius:50%}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y)) rotate(300deg)}}
+@keyframes fade{from{opacity:0}}
+#ask>div{background:var(--row);color:var(--ink);border-radius:26px;padding:26px 22px;max-width:420px;width:100%}
+#ask h2{font-size:24px;line-height:1.4;margin-bottom:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:10;max-width:520px;margin:0 auto;background:#231a12;color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;text-align:center}
+
+@media(min-width:740px){
+ body{font-size:18px}h1{font-size:46px}.in{padding:0 32px}header{padding:32px 0 18px}
+ main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-gap:28px}
+ #grid{grid-gap:8px}#grid button{min-height:78px;font-size:19px;border-radius:16px}.dots i{width:11px;height:11px;margin:0 2px}.dots{height:12px}
+ #grid em{letter-spacing:0;font-size:15px}
+}
+@media(min-width:1000px){.set{padding:18px 20px 18px 26px;grid-template-columns:minmax(0,1fr) 108px}.mark,.mark svg{width:108px;height:108px}h1{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#yay s{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <p id="date"></p>
+ <a id="pill" href="#card"><b id="pts">－</b>ポイント</a>
+ <h1 id="title">今日やること</h1>
+</div></header>
+<main class="in">
+ <section>
+  <div id="msg" role="status" hidden></div>
+  <p id="hint"></p>
+  <div id="list"></div>
+  <nav aria-label="日をかえる">
+   <button id="prev">前の日</button><button id="next">次の日</button><button id="back" hidden>今日にもどる</button>
+  </nav>
+ </section>
+ <section id="card" aria-label="ポイントカード">
+  <div class="top"><h2>ポイントカード</h2><p class="n"><b id="bal" style="font-weight:400">－</b></p></div>
+  <div class="body">
+   <div id="full" hidden></div>
+   <div id="slots"></div>
+   <p id="left"></p>
+   <button class="go" id="swap" hidden>3コインズで交換する</button>
+   <div id="log" hidden></div>
+  </div>
+ </section>
+</main>
+<section id="cal"><div class="in">
+ <h2>カレンダー</h2><p>日をおすと、その日にやることが見られるよ。</p>
+ <div id="grid"></div>
+</div></section>
+<footer><div class="in"><h2>おうちの方へ</h2>
+ <p>15分解いて1ポイント、そのあとの丸つけと直しでも1ポイントです。1月2日と3日はどちらも2ポイントです。10ポイントで3コインズの好きなもの1つと交換できます。できなかった日があっても、ポイントは減りません。</p>
+ <p id="where"></p>
+</div></footer>
+<div id="ask" class="veil" role="dialog" aria-modal="true" aria-labelledby="askt" hidden><div>
+ <h2 id="askt"></h2>
+ <div id="step"><button id="less" aria-label="1まい減らす">−</button><b class="n" id="cnt" aria-live="polite"></b><button id="more" aria-label="1まいふやす">＋</button></div>
+ <p>おうちの人といっしょに押してね。</p>
+ <button class="go" id="yes">交換する</button><button class="go plain" id="no">まだためておく</button>
+</div></div>
+<div id="yay" class="veil" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* [日付, [1セット目, 2セット目, ...]] */
+const PLAN = [
+  ["2026-12-25",["漢字 7級その1(1) 読み全部＋書き1〜36","算数 4年②計算（左半分）"]],
+  ["2026-12-26",["国語 読解1回目","算数 4年②計算（右半分）"]],
+  ["2026-12-27",["漢字 7級その1(1) 書き37〜72","算数 4年③図形（左半分）"]],
+  ["2026-12-28",["国語 読解2回目","算数 4年③図形（右半分）"]],
+  ["2026-12-29",["漢字 7級その1(2) 読み全部＋書き1〜36","国語 読解3回目"]],
+  ["2026-12-30",["漢字 7級その1(2) 書き37〜72","算数 10・11 合同と角 確認"]],
+  ["2026-12-31",["国語 読解4回目","算数 10・11 合同と角 まとめ"]],
+  ["2027-01-01",["お休み"]],
+  ["2027-01-02",["漢字 7級その2(1) 読み全部＋書き1〜36"]],
+  ["2027-01-03",["漢字 7級その2(1) 書き37〜72"]],
+  ["2027-01-04",["漢字 7級その2(2) 読み全部＋書き1〜36","算数 22・23 面積 確認"]],
+  ["2027-01-05",["国語 読解5回目","算数 22・23 面積 まとめ"]],
+  ["2027-01-06",["漢字 7級その2(2) 書き37〜72","算数 1 小数 確認"]],
+  ["2027-01-07",["国語 読解6回目","算数 1 小数 まとめ"]],
+  ["2027-01-08",["漢字 6級その1(1) 読み全部＋書き1〜36","算数 6・7 小数のかけ算 確認"]],
+  ["2027-01-09",["国語 読解7回目","算数 6・7 小数のかけ算 まとめ"]],
+  ["2027-01-10",["漢字 6級その1(1) 書き37〜72","算数 8・9 小数のわり算 確認"]],
+  ["2027-01-11",["国語 読解8回目","算数 8・9 小数のわり算 まとめ"]],
+  ["2027-01-12",["漢字 6級その1(2) 読み全部＋書き1〜36","算数 12〜14 倍数と約数 確認"]],
+  ["2027-01-13",["国語 読解9回目","算数 12〜14 倍数と約数 まとめ"]],
+  ["2027-01-14",["漢字 6級その1(2) 書き37〜72","算数 15〜17 分数 確認"]],
+  ["2027-01-15",["国語 読解10回目","算数 15〜17 分数 まとめ"]],
+  ["2027-01-16",["漢字 6級その2(1) 読み全部＋書き1〜36","算数 18・19 平均・単位量 確認"]],
+  ["2027-01-17",["国語 読解11回目","算数 18・19 平均・単位量 まとめ"]],
+  ["2027-01-18",["漢字 6級その2(1) 書き37〜72","算数 20・21 速さ 確認"]],
+  ["2027-01-19",["国語 読解12回目","算数 20・21 速さ まとめ"]],
+  ["2027-01-20",["漢字 6級その2(2) 読み全部＋書き1〜36","算数 25〜27 割合 確認"]],
+  ["2027-01-21",["国語 読解13回目","算数 25〜27 割合 まとめ"]],
+  ["2027-01-22",["漢字 6級その2(2) 書き37〜72","算数 2〜5 体積 確認"]],
+  ["2027-01-23",["国語 読解14回目","算数 2〜5 体積 まとめ"]],
+  ["2027-01-24",["算数 本番と同じ60分：8・9、10・11、15〜17、22・23の「まとめ」4枚を続けて解く","（60分で4セット分。この日はこれだけ）"]],
+  ["2027-01-25",["国語 本番と同じ60分：漢字の書き取り、まとめテスト2回分、仕上げテストを続けて解く","（60分で4セット分。この日はこれだけ）"]],
+  ["2027-01-26",["直し（24日と25日の間違い）","算数 25〜27の「まとめ」をもう一度"]],
+  ["2027-01-27",["国語 まとめテストをもう一度（15分で）","漢字 7級で間違えた字"]],
+  ["2027-01-28",["算数 間違えた計算だけ","漢字 6級で間違えた字"]],
+  ["2027-01-29",["漢字の読みをさっと見て、早く寝る"]]
+];
+const TESTS = ['2027-01-30', '2027-01-31'];          // 再テストはどちらか1日
+const PRICE = 10;                                     // ごほうび1回分
+const DOUBLE = ['2027-01-02', '2027-01-03'];          // お正月は2倍
+const FULL = ['2027-01-24', '2027-01-25'];            // 60分の通し練習（4セット分）
+const NAMES = {kan: '漢字', kok: '国語', san: '算数', nao: '直し', kei: '計算3問'};
+const CHAR = {kan: '漢', kok: '国', san: '算', nao: '直', kei: '計'};
+const START = PLAN[0][0], $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---- 日付（日本時間） ---- */
+const today = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // +9時間してUTCで読む＝日本の日付
+const utc = d => new Date(d + 'T00:00:00Z');
+const plus = (d, n) => new Date(utc(d).getTime() + n * 864e5).toISOString().slice(0, 10);
+const wd = d => '日月火水木金土'[utc(d).getUTCDay()];
+const md = d => +d.slice(5, 7) + '/' + +d.slice(8);
+const mdj = d => +d.slice(5, 7) + '月' + +d.slice(8) + '日';
+
+/* ---- 1日のセット ---- */
+function parse(text, date, n) {
+  const m = /^(漢字|国語|算数|直し)[ 　]*(.*)$/.exec(text);
+  const s = {漢字: 'kan', 国語: 'kok', 算数: 'san', 直し: 'nao'}[m[1]];
+  let what = m[2].replace(/^（(.*)）$/, '$1');
+  if (what[0] === 'の') what = text;
+  const full = FULL.includes(date), late = date >= '2027-01-04';
+  let hint = '';
+  if (s === 'nao') hint = 'まちがえた問題だけ、もう一度とこう。';
+  else if (full) hint = '本番のつもりで、続けてやってみよう。';
+  else if (/読解/.test(what)) hint = '15分のところに線を引いたら、そこで終わり。';
+  else if (/書き/.test(what)) hint = '答えは、漢字プリントの最後のページにあるよ。';
+  else if (/確認$/.test(what)) hint = '見開きの左のページ。';
+  else if (/まとめ$/.test(what)) hint = '見開きの右のページ。' + (late ? '15分はかってやろう。' : '');
+  return {key: date + '-' + n, s, what, hint, pts: full ? 4 : DOUBLE.includes(date) ? 2 : 1,
+    lead: full ? '60分（4セット分）' : /早く寝る/.test(what) ? 'さっとでOK' : n + 'セット目・15分'};
+}
+const DAYS = PLAN.map(([date, sets]) => {
+  const list = sets[0] === 'お休み' ? [] : sets.filter(t => t[0] !== '（').map((t, i) => parse(t, date, i + 1));
+  if (!FULL.includes(date)) for (let i = list.length - 1; i >= 0; i--) { // 解いたあとの「直し」にも同じポイント
+    const x = list[i];
+    if (x.s !== 'nao' && !/早く寝る/.test(x.what)) list.splice(i + 1, 0, {key: x.key + 'b', s: 'nao', what: NAMES[x.s] + 'の丸つけと直し', pts: x.pts, lead: '解いたあと・10分',
+      hint: x.s === 'kan' ? 'まちがえた字は、書いておぼえよう。' : x.s === 'kok' ? '線からあとの残りと、まちがえた問題をやろう。' : 'まちがえた問題を、もう一度とこう。'});
+  }
+  if (!FULL.includes(date) && list.some(x => x.s === 'san'))
+    list.unshift({key: date + '-0', s: 'kei', what: '計算プリントの' + mdj(date) + 'のページ', hint: '算数の前のじゅんび運動。', pts: 0, lead: 'はじめに・10分'});
+  return {date, rest: sets[0] === 'お休み', list};
+}).concat(TESTS.map(date => ({date, test: true, list: []})));
+const dayOf = d => DAYS.find(x => x.date === d);
+
+/* ---- スタンプの絵：教科ごとに形がちがう ---- */
+function shape(s, R) {
+  let p = '';
+  for (let i = 0; i < 96; i++) {
+    const a = i / 96 * 2 * Math.PI, c = Math.cos(a), d = Math.sin(a);
+    let r = R;
+    if (s === 'kan') r = R * (.95 + .05 * Math.cos(12 * a));
+    if (s === 'kok') r = R * .84 / Math.pow(Math.pow(Math.abs(c), 5) + Math.pow(Math.abs(d), 5), .2);
+    if (s === 'san') r = R * .92 / Math.cos((a % (Math.PI / 3)) - Math.PI / 6);
+    if (s === 'nao') r = R * (.9 + .1 * Math.cos(5 * a - Math.PI / 2 * 5));
+    p += (i ? 'L' : 'M') + (50 + r * c).toFixed(1) + ' ' + (50 + r * d).toFixed(1);
+  }
+  return p + 'Z';
+}
+const tilt = key => [-9, 6, -4, 10, -7, 3][[...key].reduce((n, c) => n + c.charCodeAt(0), 0) % 6];
+const stamp = (s, key) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${tilt(key)} 50 50)">
+<path d="${shape(s, 48)}" fill="var(--${s})"/><path d="${shape(s, 40)}" fill="none" stroke="#fff" stroke-width="2.5"/>
+<text x="50" y="66" text-anchor="middle" font-size="44" fill="#fff" font-family="'Mochiy Pop One','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif">${CHAR[s]}</text></g></svg>`;
+const GIFT = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 32C30 2 8 20 50 32C92 20 70 2 50 32Z" fill="none" stroke="var(--kan)" stroke-width="7" stroke-linejoin="round"/><rect x="16" y="46" width="68" height="46" rx="5" fill="var(--kan)"/><rect x="10" y="32" width="80" height="18" rx="5" fill="var(--nao)"/><rect x="43" y="32" width="14" height="60" fill="#fff"/></svg>`;
+
+/* ---- 記録：done/日付-番号 と rewards/r番号。1つ押すごとに1件 ---- */
+const S = {done: {}, rewards: {}};
+let mode = 'wait', db = null, got = {}, slow = false, view = today(), now = today(), just = '', tried = false;
+const busy = new Set(), LS = 'benkyo-point-v1';
+const num = v => Math.max(0, Math.min(4, Math.round(Number(v)) || 0));
+const canPress = () => mode === 'db' || mode === 'local';
+const earned = () => Object.keys(S.done).reduce((n, k) => n + num(S.done[k].pts), 0);
+const used = () => Object.keys(S.rewards).length * PRICE;
+const balance = () => earned() - used();
+const cards = b => Math.max(0, Math.floor(b / PRICE)); // 10ポイントたまったカードの枚数
+let want = 1;
+
+const local = {
+  read() { try { const v = JSON.parse(localStorage.getItem(LS) || '{}'); return {done: v.done || {}, rewards: v.rewards || {}}; } catch (e) { return {done: {}, rewards: {}}; } },
+  write(v) { const t = JSON.stringify(v); localStorage.setItem(LS, t); if (localStorage.getItem(LS) !== t) throw new Error('not kept'); },
+  count() { const v = this.read(); return Object.keys(v.done).length + Object.keys(v.rewards).length; }
+};
+/* 先に画面を変え、保存できなければ元にもどして知らせる */
+async function save(col, id, data) {
+  const path = col + '/' + id, old = S[col][id];
+  if (busy.has(path) || !canPress()) return false;
+  busy.add(path);
+  if (data) S[col] = Object.assign({}, S[col], {[id]: data});
+  else { S[col] = Object.assign({}, S[col]); delete S[col][id]; }
+  render();
+  try {
+    if (mode === 'local') local.write(S);
+    else if (data) await db.doc(path).set(data);
+    else await db.doc(path).delete();
+    return true;
+  } catch (e) {
+    S[col] = Object.assign({}, S[col]);
+    if (old) S[col][id] = old; else delete S[col][id];
+    $('yay').hidden = true;
+    if (e && e.code === 'invalid_argument') mode = 'view';
+    if (e && (e.code === 'revoked' || e.code === 'not_granted')) mode = 'lost';
+    render();
+    toast('記録できなかったよ。少し待って、もう一度押してね。');
+    return false;
+  } finally { busy.delete(path); }
+}
+function listen(col) {
+  db.collection(col).limit(1000).onSnapshot(q => {
+    const next = {};
+    q.docs.forEach(d => { next[d.id] = d.data() || {}; });
+    S[col] = next;
+    if (!q.metadata.fromCache) got[col] = true;
+    if (got.done && got.rewards && mode === 'wait') { mode = 'db'; slow = false; }
+    render();
+  }, e => {
+    if (e.code === 'unavailable') { setTimeout(() => listen(col), 5000); return; }
+    mode = 'lost'; render();
+  });
+}
+async function connect() {
+  const t = setTimeout(() => { if (mode === 'wait') { slow = true; render(); } }, 10000);
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (db) { listen('done'); listen('rewards'); return; }
+  clearTimeout(t); slow = false;
+  /* サインインしていない画面：この端末のブラウザにだけ残す */
+  try { const v = local.read(); local.write(v); S.done = v.done; S.rewards = v.rewards; mode = 'local'; }
+  catch (e) { mode = 'none'; }
+  render();
+}
+/* 前にこの端末だけに残した分を、保存先にまとめる */
+async function bring() {
+  const v = local.read(); let ok = true;
+  for (const col of ['done', 'rewards']) for (const id of Object.keys(v[col]))
+    if (!S[col][id]) ok = await save(col, id, v[col][id]) && ok;
+  if (ok) { try { localStorage.removeItem(LS); } catch (e) {} toast('まとめたよ！'); }
+  render();
+}
+
+/* ---- 操作 ---- */
+const WORDS = ['やったね！', 'ナイス！', 'いいちょうし！', 'よくがんばった！', 'その調子！'];
+let yayT, toastT;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 4500); }
+function yay(s, big, line) {
+  let bits = '';
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * 6.283, r = 170 + Math.random() * 260;
+    bits += `<s style="--x:${(Math.cos(a) * r).toFixed(0)}px;--y:${(Math.sin(a) * r).toFixed(0)}px"></s>`;
+  }
+  $('yay').className = 'veil ' + s;
+  $('yay').innerHTML = bits + `<div role="status"><span class="pop">${s === 'gift' ? GIFT : stamp(s, 'x')}</span><div class="big">${esc(big)}</div><p>${esc(line)}</p></div>`;
+  if (s === 'gift') $('yay').style.setProperty('--c', 'var(--kan)'); else $('yay').style.removeProperty('--c');
+  $('yay').hidden = false;
+  clearTimeout(yayT); yayT = setTimeout(() => { $('yay').hidden = true; }, 2800);
+}
+const goal = b => b >= PRICE && b % PRICE < 1 ? `満タンのカードは${cards(b)}まい！` : `あと${PRICE - b % PRICE}ポイントでカードが満タン！`;
+async function press(key) {
+  if (key === 'try') { yay('kan', 'こんな感じ！', 'ポイントがつくのは、' + mdj(START) + 'からだよ。'); return; }
+  const day = dayOf(key.slice(0, 10)), x = day.list.find(i => i.key === key);
+  if (S.done[key] || day.date > today() || !canPress() || busy.has('done/' + key)) return;
+  const before = balance();
+  just = key; setTimeout(() => { just = ''; }, 900);
+  const p = save('done', key, {date: day.date, set: NAMES[x.s] + ' ' + x.what, pts: x.pts, at: Date.now()});
+  const b = balance(), all = day.list.every(i => S.done[i.key]);
+  if (x.pts) yay(x.s, cards(b) > cards(before) ? 'カードが満タンになった！' : all ? 'この日のぶん、ぜんぶ終わり！' : WORDS[Math.floor(Math.random() * WORDS.length)], `＋${x.pts}ポイント　` + goal(b));
+  await p;
+}
+function undo(key) {
+  if (!S.done[key]) return;
+  if (balance() - num(S.done[key].pts) < 0) { toast('このポイントは、もうごほうびに使ったよ。先に、ごほうびの交換を取り消してね。'); return; }
+  save('done', key, null);
+}
+const lastR = () => Object.keys(S.rewards).sort((a, b) => a.slice(1) - b.slice(1)).pop();
+function ask() { // 何まい分を交換するか
+  const k = cards(balance()); want = Math.max(1, Math.min(want, k));
+  $('askt').textContent = `カード${want}まいを、3コインズの好きなもの${want}つと交換する？`;
+  $('cnt').textContent = want + 'まい'; $('step').hidden = k < 2;
+  $('less').disabled = want <= 1; $('more').disabled = want >= k;
+}
+async function swap() {
+  $('ask').hidden = true;
+  if (!canPress()) return;
+  const n = Math.min(want, cards(balance())); let ok = 0;
+  for (let i = 0; i < n; i++) {
+    const id = lastR() ? +lastR().slice(1) + 1 : 1;
+    if (!await save('rewards', 'r' + id, {cost: PRICE, at: Date.now()})) break;
+    ok++;
+  }
+  if (ok) yay('gift', '交換したよ！', `3コインズで、好きなものを${ok}つえらんでね。`);
+}
+
+/* ---- 画面 ---- */
+function put(id, html) { // 変わったときだけ書きかえ、フォーカスをもどす
+  const el = $(id); if (el._h === html) return;
+  const f = document.activeElement && el.contains(document.activeElement) ? document.activeElement.id : '';
+  el._h = html; el.innerHTML = html;
+  const t = f && ($(f) || $(f.replace(/^m-/, 'u-')) || $(f.replace(/^u-/, 'm-'))); if (t) t.focus({preventScroll: true});
+}
+function row(x, open) {
+  const done = S.done[x.key], name = NAMES[x.s] + ' ' + x.what;
+  return `<li class="set ${x.s}"><div><small>${esc(x.lead)}${x.pts === 2 ? '　<span class="x2">ポイント2倍</span>' : ''}</small>
+<h3>${NAMES[x.s]}</h3>${x.what ? `<p class="what">${esc(x.what)}</p>` : ''}${done ? `<button class="undo" id="u-${x.key}" data-undo="${x.key}">取り消す</button>` : x.hint ? `<small>${esc(x.hint)}</small>` : ''}</div>` +
+    (done ? `<div class="mark${just === x.key ? ' pop' : ''}" role="img" aria-label="${esc(name)}、終わった">${stamp(x.s, x.key)}</div>`
+      : `<button class="mark todo" id="m-${x.key}" data-press="${x.key}" ${open ? '' : 'disabled'} aria-label="${esc(name)}が終わったら押す">${x.key.slice(0, 10) > now ? 'まだ' : 'おす'}<i>${x.pts ? '＋' + x.pts : 'チェック'}</i></button>`) + '</li>';
+}
+function rows(day, open) { return `<ol>${day.list.map(x => row(x, open)).join('')}</ol>`; }
+function render() {
+  if (view > TESTS[1]) view = TESTS[1];
+  const pre = view < START, isNow = view === now, over = now > TESTS[1] && view === TESTS[1];
+  const day = dayOf(view), future = view > now, open = canPress() && !future;
+  const gap = Math.round((utc(START) - utc(view)) / 864e5);
+  $('date').textContent = over ? '' : `${mdj(view)}（${wd(view)}）`;
+  $('title').textContent = over ? 'おつかれさま！' : dayOf(view) && dayOf(view).test ? 'いよいよテスト！' : pre ? (gap === 1 ? '明日からスタート！' : 'もうすぐスタート！') : isNow ? '今日やること' : view === plus(now, 1) ? '明日やること' : 'この日にやること';
+
+  let hint = '', html;
+  if (over) html = '<div class="note"><h3>テストまで、よくがんばったね。</h3><p>たまったポイントは、これからも交換できるよ。</p></div>';
+  else if (pre) {
+    hint = '終わったら、右のまるを押すよ。ためしに押してみて。';
+    html = `<ol><li class="set kan"><div><small>おためし</small><h3>押してみよう</h3><p class="what">スタンプが出るよ</p></div><button class="mark todo" id="m-try" data-press="try">おす</button></li></ol>
+<h2 class="prev">${gap === 1 ? '明日' : mdj(START)}やること</h2>` + rows(dayOf(START), false);
+  } else if (day.rest) html = '<div class="note"><h3>この日はお休み</h3><p>ゆっくりしてね。</p></div>';
+  else if (day.test) html = `<div class="note"><h3>テストの日</h3><p>${view === TESTS[0] ? 'テストは30日か31日のどちらか1日。テストが次の日なら、漢字の読みをさっと見て、早く寝よう。' : 'テストは30日か31日のどちらか1日。'}</p><p>いつもどおりで大丈夫。いってらっしゃい！</p></div>`;
+  else {
+    const left = day.list.filter(x => !S.done[x.key]).length;
+    hint = future ? 'まるは、この日になったら押せるよ。' : !left ? 'この日のぶんは、ぜんぶ終わり！' : isNow ? (FULL.includes(view) ? '今日はこれだけ。' : 'といたら、つぎは直し！') + '終わったら、まるを押してね。' : 'やったセットは、あとからでも押せるよ。';
+    html = rows(day, open);
+  }
+  $('hint').textContent = hint; $('hint').hidden = !hint;
+  put('list', html);
+  $('prev').disabled = pre || view === START && now >= START;
+  $('next').disabled = view >= TESTS[1];
+  $('back').hidden = view === (now > TESTS[1] ? TESTS[1] : now);
+
+  const known = canPress() || got.done && got.rewards, b = balance(), n = Object.keys(S.rewards).length;
+  $('pts').textContent = known ? b : '－'; $('bal').textContent = known ? b - cards(b) * PRICE : '－';
+  $('full').hidden = !(known && cards(b));
+  const every = [].concat(...Object.keys(S.done).filter(k => num(S.done[k].pts)).sort((a, c) => (S.done[a].at - S.done[c].at) || (a < c ? -1 : 1)).map(k => {
+    const d = dayOf(k.slice(0, 10)), x = d && d.list.find(i => i.key === k);
+    return Array(num(S.done[k].pts)).fill([x ? x.s : 'nao', k]);
+  })), all = every.slice((n + cards(b)) * PRICE); // いまのカード
+  let minis = '';
+  for (let c = 0; known && c < cards(b); c++) minis += '<span class="mini">' + every.slice((n + c) * PRICE, (n + c + 1) * PRICE).map((x, i) => stamp(x[0], x[1] + i)).join('') + '</span>';
+  put('full', minis ? `<b>満タンのカード ${cards(b)}まい</b><div>${minis}</div><p>1まいで、3コインズの好きなもの1つ。</p>` : '');
+  let slots = '';
+  for (let i = 0; i < PRICE; i++) slots += known && all[i] ? `<div class="on">${stamp(all[i][0], all[i][1] + i)}</div>` : i === PRICE - 1 ? `<div class="last">${GIFT}</div>` : `<div><span class="n">${i + 1}</span></div>`;
+  put('slots', slots);
+  $('left').textContent = !known ? '' : `あと${PRICE - (b - cards(b) * PRICE)}ポイントで、${cards(b) ? 'つぎのカードも' : 'カードが'}満タン！`;
+  $('swap').hidden = !(canPress() && b >= PRICE);
+  $('log').hidden = !n;
+  put('log', n ? '<b>交換したごほうび</b><ul>' + Object.keys(S.rewards).sort((a, c) => a.slice(1) - c.slice(1)).map((k, i) => `<li>${i + 1}回目　${mdj(new Date((+S.rewards[k].at || 0) + 9 * 36e5).toISOString().slice(0, 10))}</li>`).join('') + '</ul>' + (canPress() ? '<button class="undo" id="unswap">最後の交換を取り消す</button>' : '') : '');
+
+  let g = '月火水木金土日'.split('').map(c => `<span>${c}</span>`).join('') + '<i></i>'.repeat((utc(START).getUTCDay() + 6) % 7);
+  DAYS.forEach((d, i) => {
+    const m = d.date.slice(8) === '01' || !i ? md(d.date) : +d.date.slice(8);
+    const real = d.list.filter(x => x.pts), c = real.filter(x => S.done[x.key]).length;
+    g += `<button id="d-${d.date}" data-day="${d.date}" class="${d.date === view ? 'sel' : d.date === now ? 'now' : ''}" aria-label="${mdj(d.date)}${d.date === now ? '、今日' : ''}${c ? '、' + c + 'セット終わり' : ''}">${m}${d.test ? '<em>テスト</em>' : d.rest ? '<em>休み</em>' : `<span class="dots">${real.map(x => `<i class="${x.s}${S.done[x.key] ? ' on' : ''}"></i>`).join('')}</span>`}</button>`;
+  });
+  put('grid', g);
+
+  const bringable = mode === 'db' && local.count() > 0;
+  const text = {wait: slow ? 'つながるのに時間がかかっているよ。Wi-Fiを見てみてね。' : '',
+    local: '',
+    none: 'この画面では、ポイントを残せないよ。今日やることだけ見てね。',
+    view: 'この画面では、見るだけだよ。', lost: '記録につながらなくなったよ。ページを開きなおしてね。',
+    db: bringable ? 'この端末にだけ残っているポイントがあるよ。' : ''}[mode];
+  put('msg', text ? esc(text) + (bringable ? '<button id="bring">まとめる</button>' : '') : '');
+  $('msg').hidden = !text;
+  $('where').textContent = mode === 'db' ? 'ポイントはこのページに保存され、ログインして開けば、ほかの端末でも同じものが見られます。' : mode === 'local' ? 'ポイントはこの端末の中だけに保存されます。ほかの端末とはそろいません。Safariの履歴とWebサイトデータを消すと、ポイントも消えます。プライベートブラウズでは使わないでください。' : '';
+}
+
+/* ---- つなぐ ---- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.press) press(b.dataset.press);
+  else if (b.dataset.undo) undo(b.dataset.undo);
+  else if (b.dataset.day) { view = b.dataset.day; render(); window.scrollTo(0, 0); }
+  else if (b.id === 'prev') { view = view === START ? now : plus(view, -1); render(); }
+  else if (b.id === 'next') { view = view < START ? START : plus(view, 1); render(); }
+  else if (b.id === 'back') { view = now; render(); }
+  else if (b.id === 'swap') { want = cards(balance()); ask(); $('ask').hidden = false; $('no').focus(); }
+  else if (b.id === 'less') { want--; ask(); }
+  else if (b.id === 'more') { want++; ask(); }
+  else if (b.id === 'yes') swap();
+  else if (b.id === 'no') { $('ask').hidden = true; $('swap').focus(); }
+  else if (b.id === 'unswap') { const k = lastR(); if (k) save('rewards', k, null); }
+  else if (b.id === 'bring') bring();
+});
+$('yay').onclick = () => { $('yay').hidden = true; };
+$('ask').onclick = e => { if (e.target === $('ask')) $('ask').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('ask').hidden = $('yay').hidden = true; });
+$('pill').onclick = e => { e.preventDefault(); $('card').scrollIntoView(); };
+const tick = () => { const t = today(); if (t !== now) { if (view === now) view = t; now = t; render(); } }; // 日がかわったら進む
+setInterval(tick, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+render();
+connect();
+}
+</script>
+</body>
+</html>
