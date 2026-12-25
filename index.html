@@ -153,7 +153,7 @@ footer h2{font-size:18px;color:var(--ink);margin-bottom:4px}
  <div id="grid"></div>
 </div></section>
 <footer><div class="in"><h2>おうちの方へ</h2>
- <p>15分解いて1ポイント、そのあとの丸つけと直しでも1ポイントです。1月2日と3日はどちらも2ポイントです。10ポイントで3コインズの好きなもの1つと交換できます。できなかった日があっても、ポイントは減りません。</p>
+ <p>計算3問で1ポイント、15分解いて1ポイント、そのあとの丸つけと直しでも1ポイントです。1月2日と3日はどちらも2ポイントです。10ポイントで3コインズの好きなもの1つと交換できます。できなかった日があっても、ポイントは減りません。</p>
  <p id="where"></p>
 </div></footer>
 <div id="ask" class="veil" role="dialog" aria-modal="true" aria-labelledby="askt" hidden><div>
@@ -247,7 +247,7 @@ const DAYS = PLAN.map(([date, sets]) => {
       hint: x.s === 'kan' ? 'まちがえた字は、書いておぼえよう。' : x.s === 'kok' ? '線からあとの残りと、まちがえた問題をやろう。' : 'まちがえた問題を、もう一度とこう。'});
   }
   if (!FULL.includes(date) && list.some(x => x.s === 'san'))
-    list.unshift({key: date + '-0', s: 'kei', what: '計算プリントの' + mdj(date) + 'のページ', hint: '算数の前のじゅんび運動。', pts: 0, lead: 'はじめに・10分'});
+    list.unshift({key: date + '-0', s: 'kei', what: '計算プリントの' + mdj(date) + 'のページ', hint: '算数の前のじゅんび運動。', pts: 1, lead: 'はじめに・10分'});
   return {date, rest: sets[0] === 'お休み', list};
 }).concat(TESTS.map(date => ({date, test: true, list: []})));
 const dayOf = d => DAYS.find(x => x.date === d);
@@ -277,8 +277,9 @@ const S = {done: {}, rewards: {}};
 let mode = 'wait', db = null, got = {}, slow = false, view = today(), now = today(), just = '', tried = false;
 const busy = new Set(), LS = 'benkyo-point-v1';
 const num = v => Math.max(0, Math.min(4, Math.round(Number(v)) || 0));
+const pt = k => /-0$/.test(k) ? 1 : num(S.done[k].pts); // 計算3問は、前に0ポイントで記録した分も1ポイント
 const canPress = () => mode === 'db' || mode === 'local';
-const earned = () => Object.keys(S.done).reduce((n, k) => n + num(S.done[k].pts), 0);
+const earned = () => Object.keys(S.done).reduce((n, k) => n + pt(k), 0);
 const used = () => Object.keys(S.rewards).length * PRICE;
 const balance = () => earned() - used();
 const cards = b => Math.max(0, Math.floor(b / PRICE)); // 10ポイントたまったカードの枚数
@@ -375,7 +376,7 @@ async function press(key) {
 }
 function undo(key) {
   if (!S.done[key]) return;
-  if (balance() - num(S.done[key].pts) < 0) { toast('このポイントは、もうごほうびに使ったよ。先に、ごほうびの交換を取り消してね。'); return; }
+  if (balance() - pt(key) < 0) { toast('このポイントは、もうごほうびに使ったよ。先に、ごほうびの交換を取り消してね。'); return; }
   save('done', key, null);
 }
 const lastR = () => Object.keys(S.rewards).sort((a, b) => a.slice(1) - b.slice(1)).pop();
@@ -442,9 +443,9 @@ function render() {
   const known = canPress() || got.done && got.rewards, b = balance(), n = Object.keys(S.rewards).length;
   $('pts').textContent = known ? b : '－'; $('bal').textContent = known ? b - cards(b) * PRICE : '－';
   $('full').hidden = !(known && cards(b));
-  const every = [].concat(...Object.keys(S.done).filter(k => num(S.done[k].pts)).sort((a, c) => (S.done[a].at - S.done[c].at) || (a < c ? -1 : 1)).map(k => {
+  const every = [].concat(...Object.keys(S.done).filter(k => pt(k)).sort((a, c) => (S.done[a].at - S.done[c].at) || (a < c ? -1 : 1)).map(k => {
     const d = dayOf(k.slice(0, 10)), x = d && d.list.find(i => i.key === k);
-    return Array(num(S.done[k].pts)).fill([x ? x.s : 'nao', k]);
+    return Array(pt(k)).fill([x ? x.s : 'nao', k]);
   })), all = every.slice((n + cards(b)) * PRICE); // いまのカード
   let minis = '';
   for (let c = 0; known && c < cards(b); c++) minis += '<span class="mini">' + every.slice((n + c) * PRICE, (n + c + 1) * PRICE).map((x, i) => stamp(x[0], x[1] + i)).join('') + '</span>';
