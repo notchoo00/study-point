@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffd52e;--row:#fff;--ink:#231a12;--sub:#5d4c38;--line:#d9c9a8;--low:#fff;--slot:#f6efdf;
---kan:#d2351a;--kok:#1f5bd0;--san:#007a6a;--nao:#bd2079;--kei:#6a5640;--tkan:#c22f16;--tkok:#1f5bd0;--tsan:#00705f;--tnao:#b01b70;--tkei:#5d4c38}
+--kan:#d2351a;--kok:#1f5bd0;--san:#007a6a;--nao:#bd2079;--kei:#6a5640;--shu:#4f5f73;--tkan:#c22f16;--tkok:#1f5bd0;--tsan:#00705f;--tnao:#b01b70;--tkei:#5d4c38}
 :root[data-theme=dark]{color-scheme:dark;--bg:#2b2309;--row:#3d3318;--ink:#fff4d0;--sub:#dccb9c;--line:#6f6035;--low:#1f1906;--slot:#4b4020;
 --tkan:#ff9c86;--tkok:#9dbdff;--tsan:#6fdcc9;--tnao:#ff9ccf;--tkei:#dccb9c}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b2309;--row:#3d3318;--ink:#fff4d0;--sub:#dccb9c;--line:#6f6035;--low:#1f1906;--slot:#4b4020;
@@ -46,7 +46,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;grid-gap:10px}
 .set h3{font-size:23px;line-height:1.3}
 .set .what{font-weight:700;line-height:1.45;margin:2px 0}
 .x2{color:var(--tnao);font-weight:700}
-.kan{--c:var(--kan);--t:var(--tkan)}.kok{--c:var(--kok);--t:var(--tkok)}.san{--c:var(--san);--t:var(--tsan)}.nao{--c:var(--nao);--t:var(--tnao)}.kei{--c:var(--kei);--t:var(--tkei)}
+.kan{--c:var(--kan);--t:var(--tkan)}.kok{--c:var(--kok);--t:var(--tkok)}.san{--c:var(--san);--t:var(--tsan)}.nao{--c:var(--nao);--t:var(--tnao)}.kei{--c:var(--kei);--t:var(--tkei)}.shu{--c:var(--shu);--t:var(--tkei)}
 .set h3{color:var(--t)}
 .mark{width:92px;height:92px;border-radius:50%;padding:0;line-height:1.2;font-size:22px}
 .mark.todo{border:4px dashed var(--c);color:var(--t);background:var(--slot)}
@@ -153,7 +153,7 @@ footer h2{font-size:18px;color:var(--ink);margin-bottom:4px}
  <div id="grid"></div>
 </div></section>
 <footer><div class="in"><h2>おうちの方へ</h2>
- <p>計算3問で1ポイント、15分解いて1ポイント、そのあとの丸つけと直しでも1ポイントです。1月2日と3日はどちらも2ポイントです。10ポイントで3コインズの好きなもの1つと交換できます。できなかった日があっても、ポイントは減りません。</p>
+ <p>計算3問で1ポイント、15分解いて1ポイント、そのあとの丸つけと直しでも1ポイントです。1月2日と3日はどちらも2ポイントです。10ポイントで3コインズの好きなもの1つと交換できます。学校の宿題は、チェックだけでポイントはつきません。できなかった日があっても、ポイントは減りません。</p>
  <p id="where"></p>
 </div></footer>
 <div id="ask" class="veil" role="dialog" aria-modal="true" aria-labelledby="askt" hidden><div>
@@ -209,8 +209,9 @@ const TESTS = ['2027-01-30', '2027-01-31'];          // 再テストはどちら
 const PRICE = 10;                                     // ごほうび1回分
 const DOUBLE = ['2027-01-02', '2027-01-03'];          // お正月は2倍
 const FULL = ['2027-01-24', '2027-01-25'];            // 60分の通し練習（4セット分）
-const NAMES = {kan: '漢字', kok: '国語', san: '算数', nao: '直し', kei: '計算3問'};
-const CHAR = {kan: '漢', kok: '国', san: '算', nao: '直', kei: '計'};
+const NAMES = {kan: '漢字', kok: '国語', san: '算数', nao: '直し', kei: '計算3問', shu: '学校の宿題'};
+const HOME = {'2026-12-28': '算数ショートテスト3枚と、漢字ドリル1ページ', '2026-12-29': '算数ショートテスト3枚', '2026-12-30': '算数ショートテスト3枚', '2026-12-31': '算数ショートテスト3枚', '2027-01-04': '算数ショートテスト3枚', '2027-01-05': '算数ショートテスト3枚（これで18枚）'}; // 冬休みの宿題。ポイントなし
+const CHAR = {kan: '漢', kok: '国', san: '算', nao: '直', kei: '計', shu: '宿'};
 const START = PLAN[0][0], $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -248,6 +249,7 @@ const DAYS = PLAN.map(([date, sets]) => {
   }
   if (!FULL.includes(date) && list.some(x => x.s === 'san'))
     list.unshift({key: date + '-0', s: 'kei', what: '計算プリントの' + mdj(date) + 'のページ', hint: '算数の前のじゅんび運動。', pts: 1, lead: 'はじめに・10分'});
+  if (HOME[date]) list.push({key: date + '-h', s: 'shu', what: HOME[date], hint: 'のこったら、1月6日までに終わらせよう。', pts: 0, lead: 'ポイントなし'});
   return {date, rest: sets[0] === 'お休み', list};
 }).concat(TESTS.map(date => ({date, test: true, list: []})));
 const dayOf = d => DAYS.find(x => x.date === d);
